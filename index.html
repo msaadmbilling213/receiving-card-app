@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#003366">
+  <link rel="manifest" href="manifest.json">
+  <title>Receiving Card MSA</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="libs/xlsx.full.min.js"></script>
+  <script src="libs/print.min.js"></script>
+  <script src="libs/jsbarcode.all.min.js"></script>
+  <script src="libs/quagga.min.js"></script>
+</head>
+<body>
+  <h2>INPUT RECEIVING CARD</h2>
+  <form id="rc-form">
+    <label>Nomor Container <input name="container" id="container" required></label>
+    <button type="button" onclick="startScan()">Scan Barcode</button>
+    <label>Size Type <select name="sizeType"><option>20GP</option><option>40HC</option></select></label>
+    <label>Status <select name="status"><option>FCL</option><option>MTY</option></select></label>
+    <label>Vessel <input name="vessel"></label>
+    <label>Voyage <input name="voyage"></label>
+    <label>Tujuan <input name="tujuan"></label>
+    <label>Reefer/Dry <select name="reeferDry"><option>Dry</option><option>Reefer</option></select></label>
+    <label>Temperature <input name="temperature"></label>
+    <label>DG <select name="dg"><option>N</option><option>Y</option></select></label>
+    <label>IMO Class <input name="imoClass"></label>
+    <label>Closing <input type="datetime-local" name="closing"></label>
+    <label>Shipper <input name="shipper"></label>
+    <button type="submit">Tambah</button>
+    <button type="button" onclick="exportExcel()">Export Excel</button>
+  </form>
+  <table id="rc-table"><thead><tr><th>No</th><th>Container</th><th>Vessel</th><th>Voyage</th><th>Tujuan</th><th>Print</th></tr></thead><tbody></tbody></table>
+  <div id="printSection" class="thermal-print"></div>
+  <div id="scanner" style="display:none;"><video id="scanner-video" autoplay></video></div>
+  <script src="app.js"></script>
+</body>
+</html>

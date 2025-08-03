@@ -1,0 +1,10 @@
+
+{
+  "name": "Receiving Card App",
+  "short_name": "RC App",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#003366",
+  "icons": []
+}
